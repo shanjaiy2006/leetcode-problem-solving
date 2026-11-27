@@ -1,0 +1,22 @@
+class Solution {
+    public int minOperations(String s) {
+        int cnt1 = 0,cnt2 = 0;
+        int n = s.length();
+
+        for(int i=0;i<n;i++) {
+
+        //Pattern 1 : 01010...
+        if( (i%2==0 && s.charAt(i)!='0') || (i%2!=0 && s.charAt(i)!='1'))  {
+            cnt1++;
+        }
+
+        //Pattern 2 : 1010...
+        if((i%2==0 && s.charAt(i)!='1') || (i%2!=0 && s.charAt(i)!='0')) {
+            cnt2++;
+        }
+        }
+        return Math.min(cnt1,cnt2);
+
+
+    }
+}
